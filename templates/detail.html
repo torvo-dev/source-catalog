@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ wf.name }} — Source Catalog{% endblock %}
+{% block content %}
+  <h1>{{ wf.name }}</h1>
+  <p class="muted">
+    <code>{{ wf.path }}</code> · runs on <code>{{ branch }}</code> ·
+    <a href="{{ url_for('runs', workflow_id=wf.id) }}">recent runs</a>
+  </p>
+
+  {% if disabled %}
+    <p class="err">This workflow is disabled and cannot be triggered.</p>
+  {% else %}
+    <form method="post" action="{{ url_for('confirm', workflow_id=wf.id) }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      {% for f in fields %}
+        <div class="field">
+          <label for="f-{{ f.name }}">
+            {{ f.name }}{% if f.required %} *{% endif %}
+            {% if f.description %}<span class="desc">— {{ f.description }}</span>{% endif %}
+          </label>
+          {% if f.control == "select" %}
+            <select id="f-{{ f.name }}" name="{{ f.name }}" {% if f.required %}required{% endif %}>
+              {% for opt in f.options %}
+                <option value="{{ opt }}" {% if f.default == opt %}selected{% endif %}>{{ opt }}</option>
+              {% endfor %}
+            </select>
+          {% elif f.control == "checkbox" %}
+            <input type="checkbox" id="f-{{ f.name }}" name="{{ f.name }}" value="true"
+                   {% if f.default in [true, "true", "True"] %}checked{% endif %}>
+          {% else %}
+            <input type="{{ f.control }}" id="f-{{ f.name }}" name="{{ f.name }}"
+                   value="{{ f.default if f.default is not none else '' }}"
+                   {% if f.required %}required{% endif %}>
+          {% endif %}
+        </div>
+      {% endfor %}
+      <button type="submit">Review &amp; run&hellip;</button>
+    </form>
+  {% endif %}
+{% endblock %}

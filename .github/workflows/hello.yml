@@ -1,0 +1,16 @@
+name: Hello World
+
+on:
+  workflow_dispatch:
+    inputs:
+      who:
+        description: Who to greet
+        type: string
+        required: false
+        default: world
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Hello, ${{ inputs.who }}!"

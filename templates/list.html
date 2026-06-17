@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>{{ repo }}</h1>
+  <p class="muted">Dispatchable workflows</p>
+  {% if not workflows %}
+    <p>No <code>workflow_dispatch</code> workflows found.</p>
+  {% endif %}
+  {% for wf in workflows %}
+    <section>
+      <h2>
+        <a href="{{ url_for('detail', workflow_id=wf.id) }}">{{ wf.name }}</a>
+        {% if wf.disabled %}<span class="muted">(disabled)</span>{% endif %}
+      </h2>
+      {% if wf.runs %}
+        <table>
+          <thead><tr><th>Run</th><th>Status</th><th>Conclusion</th><th>When</th></tr></thead>
+          <tbody>
+          {% for r in wf.runs %}
+            <tr>
+              <td><a href="{{ r.html_url }}">#{{ r.run_number }}</a></td>
+              <td>{{ r.status }}</td>
+              <td>{{ r.conclusion or '—' }}</td>
+              <td>{{ r.created_at }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="muted">No recent dispatch runs.</p>
+      {% endif %}
+    </section>
+  {% endfor %}
+{% endblock %}

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Task handler. Loads .env (if present) then runs a command.
+#   ./run serve   start the dev server
+#   ./run test    run the tests
+#   ./run sync    install/refresh deps
+#   ./run <cmd…>  run anything else via `uv run` with .env loaded
+set -euo pipefail
+cd "$(dirname "$0")"
+
+if [[ -f config/app.env ]]; then
+  set -a; source config/app.env; set +a
+fi
+
+cmd="${1:-serve}"; shift || true
+case "$cmd" in
+  serve) exec uv run flask --app app run "$@" ;;
+  test)  exec uv run pytest "$@" ;;
+  sync)  exec uv sync "$@" ;;
+  *)     exec uv run "$cmd" "$@" ;;
+esac

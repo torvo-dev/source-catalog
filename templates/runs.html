@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Runs — {{ wf.name }}{% endblock %}
+{% block content %}
+  <h1>{{ wf.name }} — recent runs</h1>
+  <p class="muted"><a href="{{ url_for('detail', workflow_id=wf.id) }}">&larr; back to workflow</a></p>
+  {% if runs %}
+    <table>
+      <thead><tr><th>Run</th><th>Status</th><th>Conclusion</th><th>When</th></tr></thead>
+      <tbody>
+      {% for r in runs %}
+        <tr>
+          <td><a href="{{ r.html_url }}">#{{ r.run_number }}</a></td>
+          <td>{{ r.status }}</td>
+          <td>{{ r.conclusion or '—' }}</td>
+          <td>{{ r.created_at }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">No dispatch runs yet. A run just triggered may take a moment to appear — reload.</p>
+  {% endif %}
+{% endblock %}

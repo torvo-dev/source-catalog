@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Source Catalog{% endblock %}</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; }
+    a { color: #0366d6; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid #eee; }
+    .field { margin: 1rem 0; }
+    label { display: block; font-weight: 600; }
+    .desc { font-weight: 400; color: #555; font-size: .9rem; }
+    input[type=text], input[type=number], select { width: 100%; max-width: 30rem; padding: .3rem; }
+    .muted { color: #888; }
+    .err { background: #ffeef0; border: 1px solid #f6c; padding: 1rem; border-radius: 6px; }
+    button { padding: .5rem 1rem; }
+  </style>
+</head>
+<body>
+  <header><a href="{{ url_for('index') }}">&larr; Source Catalog</a></header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>
